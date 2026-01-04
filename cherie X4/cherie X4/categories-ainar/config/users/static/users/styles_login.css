@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300..700;1,300..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Cormorant Infant", serif;
+}
+
+body {
+    background: #faf7f5;
+    height: 100vh;
+}
+
+.language-switcher {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+}
+
+.language-switcher select {
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    background: #fff;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.left {
+    flex: 1;
+    position: relative;   
+    width: 50%;
+    overflow: hidden;
+}
+
+.model-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;   
+}
+
+.brand-img {
+    position: absolute;  
+    top: 40px;           
+    left: 50%;            
+    transform: translateX(-50%); 
+    width: 170px;
+}
+
+.welcome {
+    position: absolute;   
+    top: 120px;           
+    left: 30%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    color: #4d3a34;
+    font-weight: 500;
+}
+
+.right {
+    width: 480px;
+    background: #ffffff;
+    padding: 80px 60px;
+    border-left: 2px solid #eee;
+    display: flex;
+    flex-direction: column;
+    
+    width: 50%;
+    justify-content: center;
+}
+
+.login-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #4d3a34;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #4d3a34;
+}
+
+input {
+    margin-top: 5px;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+}
+
+.login-btn {
+    margin-top: 30px;
+    padding: 12px;
+    background: #4d3a34;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.google-btn {
+    margin-top: 15px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.google-btn img {
+    width: 20px;
+}
+
+.create {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #4d3a34;
+    text-align: center;
+}
+
+.create a {
+    color: #4d3a34;
+    text-decoration: underline;
+}

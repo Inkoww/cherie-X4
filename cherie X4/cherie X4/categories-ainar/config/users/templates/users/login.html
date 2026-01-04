@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% load static %}
+    {% load socialaccount %}  <!-- <--- добавляем сюда -->
+    <link rel="stylesheet" href="{% static 'users/styles_login.css' %}">
+</head>
+<body>
+
+<div class="language-switcher">
+    <select id="langSelect">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="kz">Қазақша</option>
+    </select>
+</div>
+
+<div class="container">
+    <div class="left">
+        <img src="{% static 'users/images/image29.png' %}" class="brand-img">
+        <img src="{% static 'users/images/image333.png' %}" class="model-img">
+        <h1 class="welcome" data-key="welcome">Welcome<br>back!</h1>
+    </div>
+
+    <div class="right">
+        <h1 id="loginTitle" class="login-title" data-key="loginTitle">Sign in to account</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label id="emailLabel" data-key="emailLabel">Email</label>
+            {{ form.username.errors }}
+            {{ form.username }}
+
+            <label id="passwordLabel" data-key="passwordLabel">Password</label>
+            {{ form.password.errors }}
+            {{ form.password }}
+
+            <button type="submit" class="login-btn" id="loginBtn" data-key="loginBtn">Sign in</button>
+
+            <a href="{% provider_login_url 'google' %}" class="google-btn" data-key="gglBtn">
+                <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google Logo">
+                <span class="ggl-text">Sign In with Google</span>
+            </a>
+        </form>
+
+        <p class="create" id="signupText" data-key="signupText">
+            Don’t have an account?
+            <a href="{% url 'register' %}">Sign Up for free</a>
+        </p>
+    </div>
+
+</div>
+
+<script src="{% static 'users/script.js' %}"></script>
+
+</body>
+</html>

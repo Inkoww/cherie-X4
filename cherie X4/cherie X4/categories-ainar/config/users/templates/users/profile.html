@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+
+  {% load static %}
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'users/profile.css' %}?v={% now 'U' %}">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+
+    <div class="left-block">
+      <button class="sign-in-btn">
+        <img src="{% static 'users/images/user.png' %}" class="icon" alt="User">
+        Account
+      </button>
+    </div>
+
+    <div class="logo">
+      <img src="{% static 'users/images/logo.png' %}" alt="Chérie logo">
+    </div>
+
+    <div class="right-block">
+      <div class="search-wrapper">
+        <img src="{% static 'users/images/search.png' %}" class="icon search-icon" alt="Search">
+      </div>
+
+      <a href="{% url 'cart' %}">
+        <img src="{% static 'users/images/cart.png' %}" class="icon" alt="Cart">
+      </a>
+      <img src="{% static 'users/images/menu (2).png' %}" class="icon" alt="Menu">
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="title">
+  <img
+  src="{% static 'users/images/back-arrow.png' %}"
+  alt="Back"
+  class="back-arrow"
+  onclick="window.history.back()"
+>
+  <h1>Continue shopping</h1>
+</div>
+
+  <section class="profile">
+    <img src="{% static 'users/images/person.png' %}" alt="User photo" class="profile-photo">
+
+    <div class="profile-info">
+      <h2 id="profileName">{{ user.name }}</h2>
+
+      <p>
+        <img src="{% static 'users/images/location.png' %}" alt="">
+        {{ user.location }}
+      </p>
+
+      <p>
+        <img src="{% static 'users/images/Letter.png' %}" alt="">
+        {{ user.email }}
+      </p>
+
+      <p>
+        <img src="{% static 'users/images/Phone.png' %}" alt="">
+        {{ user.phone }}
+      </p>
+
+<div class="confirm-wrapper">
+  <button class="confirm-btn" id="editProfileBtn">
+  <img src="{% static 'users/images/edit.png' %}" alt="edit">
+  Edit profile
+</button>
+
+   </div>     
+  </div>
+ </div>
+</section>
+
+
+  <section class="orders">
+    <h3>Order History</h3>
+
+    <div class="orders-box">
+
+      <div class="order-item">
+        <img src="{% static 'users/images/order 1.png' %}" alt="White Cherry Blossom Bag">
+
+        <div class="order-info">
+          <p class="order-name">White Cherry Blossom Bag</p>
+          <p>Price: 214,000 ₸</p>
+          <span>Size: S</span>
+          <span>Qty: 1</span>
+        </div>
+
+        <div class="order-status">
+          <p>Status</p>
+          <span class="delivered">Delivered</span>
+        </div>
+
+        <div class="order-date">
+          <p>Delivery Expected by</p>
+          <span class="date">23rd April 2025</span>
+        </div>
+      </div>
+
+        <div class="order-item">
+            <img src="{% static 'users/images/order 2.png' %}" alt="Beige Minimalist Handbag">
+    
+            <div class="order-info">
+          <p class="order-name">Plaid Flare Sleeve Dress</p>
+          <p>Price: 150,000 ₸</p>
+          <span>Size: L</span>
+          <span>Qty: 1</span>
+        </div>
+
+        <div class="order-status">
+          <p>Status</p>
+          <span class="delivered">Delivered</span>
+        </div>
+
+        <div class="order-date">
+          <p>Delivery Expected by</p>
+          <span class="date">8th May 2025</span>
+        </div>
+      </div>
+
+      <div class="order-item">
+        <img src="{% static 'users/images/order 3.png' %}" alt="Burgundy sleeveless leather top">
+        <div class="order-info">
+          <p class="order-name">Burgundy sleeveless leather top</p>
+          <p>Price: 214,000 ₸</p>
+          <span>Size: S</span>
+          <span>Qty: 1<span>
+        </div>
+
+        <div class="order-status">
+          <p>Status</p>
+          <span class="delivered">Delivered</span>
+        </div>
+
+        <div class="order-date">
+          <p>Delivery Expected by</p>
+          <span class="date">15th April 2025</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div class="marquee" style="margin-bottom: 10vh; margin-top: -1vh;">
+  <div class="marquee-track">
+    chérie chérie chérie chérie chérie chérie chérie chérie
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-panel">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="{% static 'users/images/logo 2.png' %}" class="footer-logo">
+        <p>
+          made by women for women.<br>
+          empowering beauty, effortless style.<br>
+          minimalism
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <a href="#">Home</a>
+        <a href="#">New Arrivals</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT US</h4>
+        <p>+7 777 123 45 67</p>
+        <p>Cherie Building, 1–3rd floor</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>FOLLOW</h4>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">LinkedIn</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>LEGAL</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+
+    <div class="footer-map">
+        <iframe
+            src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="footer-bottom">
+      ©2025 Cherie. All Rights Reserved
+    </div>
+
+  </div>
+</footer>
+
+<div class="modal-overlay" id="accountModal">
+
+  <div class="modal-card">
+
+    <span class="modal-close" id="closeModal">×</span>
+
+    <div class="modal-content">
+
+      <div class="avatar">
+        <img src="{% static 'users/images/person.png' %}" alt="Avatar">
+        <span>Click to change photo</span>
+      </div>
+
+      <div class="form-card">
+        <h2>Account Details</h2>
+
+        <label>First Name</label>
+        <input type="text" id="firstName">
+
+        <label>Last Name</label>
+        <input type="text" id="lastName">
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Phone number</label>
+        <input type="text" id="phone">
+
+        <div class="row">
+          <div>
+            <label>Country</label>
+            <input type="text" id="country">
+          </div>
+          <div>
+            <label>City</label>
+            <input type="text" id="city">
+          </div>
+        </div>
+
+        <div class="confirm-wrapper">
+          <button class="confirm-btn" id="saveProfile">
+            Confirm
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'users/users.js' %}"></script>
+
+</body>
+</html>

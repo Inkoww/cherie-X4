@@ -1,0 +1,474 @@
+body {
+  margin: 0;
+  background: #F3ECDC;
+  font-family: 'Cormorant Infant', serif;
+  font-weight: 700;
+  color: #3a2a1d;
+  padding-top: 100px;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-image: url('images/wood_texture.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 13px 28px rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+.header-inner {
+    width: 88%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 180px;
+}
+
+.left-block,
+.right-block {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.sign-in-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F3ECDC;
+    padding: 8px 18px;
+    font-size: 32px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 500;
+    font-family: 'Cormorant', serif;
+    transition: background 0.3s;
+}
+
+.sign-in-btn:hover {
+    background: #e2d7c5;
+}
+
+.icon {
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.right-block .icon {
+    width: 44px;
+    height: 44px;
+}
+
+.container {
+  padding: 30px 0px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 10px 30px;
+}
+
+.title img {
+  width: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.title img:hover {
+  transform: scale(1.2);
+}
+
+.title h1 {
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.profile {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 40px;
+  padding: 10px 30px;
+}
+
+.profile-photo {
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.profile-info h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.profile-info p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.profile-info img {
+  width: 14px;
+}
+
+.orders h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+  
+}
+
+.orders-box {
+  border: 1px solid #cbbba3;
+  border-radius: 12px;
+  padding: 10px 30px;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 150px 200px;
+  gap: 20px;
+  padding: 15px 0;
+  
+}
+
+.order-item:not(:last-child) {
+  border-bottom: 1px solid #cbbba3;
+}
+
+.order-item img {
+  width: 70px;
+}
+
+.order-name {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.order-info p {
+  font-size: 13px;
+}
+.order-info span {
+  font-size: 13px;
+}
+
+.order-status p {
+  font-size: 12px;
+  
+}
+
+.delivered {
+  color: green;
+  font-size: 13px;
+}
+
+.order-date p {
+  font-size: 12px;
+}
+
+.date {
+  color: #a04b2b;
+  font-size: 13px;
+}
+
+.confirm-wrapper {
+  margin-top: auto; 
+}
+
+.confirm-btn {
+  background-image: url('images/wood_texture.png');
+  color: #fff;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 5px;
+  font-family: 'Cormorant Infant', serif;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;             
+  align-items: center;       
+  gap: 10px;                  
+}
+
+.confirm-btn img {
+  width: 12px;
+  height: 12px;
+}
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #682D0F;
+    padding: 12px 0px;
+}
+
+.marquee-track {
+    display: inline-block;
+    font-family: 'Cormorant', serif;
+    font-size: 32px;
+    color: #F3ECDC;
+    text-transform: lowercase;
+    animation: slide 18s linear infinite;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.site-footer {
+    background-color: #F3ECDC;
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
+    margin-top: -70px;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(#000 4.5px, transparent 4.5px);
+    background-size: 54px 54px;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+.footer-panel {
+    width: 74%;
+    margin: 0 auto;
+    background-color: #F3ECDC;
+    padding: 80px 80px 70px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1fr 1fr;
+    gap: 40px;
+    color: #4a3424;
+    margin-bottom: 60px;
+}
+
+.footer-logo {
+    width: 160px;
+    margin-bottom: 18px;
+    
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-brand p {
+    margin: 0;
+}
+
+
+.footer-col h4 {
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.footer-col a,
+.footer-col p {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #4a3424;
+    opacity: 0.8;
+}
+
+.footer-col a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.footer-map {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 260px;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 40px;
+}
+
+
+.footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-panel {
+        padding: 40px 20px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #f5efdf;
+  border-radius: 14px;
+  padding: 35px 40px;
+  width: 760px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-content {
+  display: flex;
+  gap: 40px;
+}
+
+.avatar {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.avatar span {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.avatar:hover span {
+  opacity: 1;
+}
+
+.form-card {
+  background: #f5efdf; 
+  width: 460px;
+  padding: 35px 40px;
+  border-radius: 12px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 40px;
+  margin-top: 5px;
+}
+
+.confirm-wrapper {
+  margin-top: 30px;
+}
+
+.confirm-btn {
+  background-image: url('images/wood_texture.png');
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 6px;
+  font-family: 'Cormorant Infant', serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}

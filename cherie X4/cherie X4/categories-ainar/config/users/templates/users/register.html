@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    {% load static %}
+    {% load socialaccount %}  <!-- <- добавлено для provider_login_url -->
+    <link rel="stylesheet" href="{% static 'users/styles_register.css' %}">
+</head>
+<body>
+
+<div class="language-switcher">
+    <select id="langSelect">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="kz">Қазақша</option>
+    </select>
+</div>
+
+<div class="container">
+    <div class="left">
+        <img src="{% static 'users/images/image29.png' %}" class="brand-img">
+        <img src="{% static 'users/images/image334.png' %}" class="model-img">
+        <h1 class="welcome" data-key="welcome">Welcome</h1>
+    </div>
+
+    <div class="right">
+        <h1 id="loginTitle" class="login-title" data-key="loginTitle">Sign up to account</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label id="nameLabel" data-key="nameLabel">Name</label>
+            {{ form.first_name.errors }}
+            {{ form.first_name }}
+
+            <label id="emailLabel" data-key="emailLabel">Email</label>
+            {{ form.email.errors }}
+            {{ form.email }}
+
+            <label id="passwordLabel" data-key="passwordLabel">Password</label>
+            {{ form.password1.errors }}
+            {{ form.password1 }}
+
+            <label id="password2Label" data-key="password2Label">Confirm Password</label>
+            {{ form.password2.errors }}
+            {{ form.password2 }}
+
+            <button type="submit" class="login-btn" id="loginBtn" data-key="loginBtn">Sign up</button>
+
+            <a href="{% provider_login_url 'google' %}" class="google-btn" data-key="gglBtn">
+                <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google Logo">
+                <span class="ggl-text">Sign up with Google</span>
+            </a>
+
+        </form>
+
+        <p class="create" id="signupText" data-key="signupText">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In for free</a>
+        </p>
+    </div>
+</div>
+
+<script src="{% static 'users/script2.js' %}"></script>
+
+</body>
+</html>

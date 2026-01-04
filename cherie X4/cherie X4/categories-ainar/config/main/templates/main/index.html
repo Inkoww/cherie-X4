@@ -1,0 +1,387 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chérie - Chic Stylish Elegant Glamour</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body id="top">
+
+<header class="main-header">
+    <div class="header-inner">
+             <div class="left-block">
+                {% if user.is_authenticated %}
+                    <!-- Пользователь вошёл -->
+                    <a href="#" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Account
+                    </a>
+                {% else %}
+                    <!-- Пользователь не вошёл -->
+                    <a href="{% url 'login' %}" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Sign In
+                    </a>
+                {% endif %}
+             </div>
+
+        <div class="logo">
+            <img src="{% static 'img/logo-white.png' %}">
+        </div>
+
+        <div class="right-block">
+            <div class="search-wrapper">
+                <img src="{% static 'icons/search.svg' %}" class="icon search-icon" alt="Search">
+
+    <input
+        type="text"
+        class="search-input"
+        placeholder="Search"
+        autocomplete="off"
+    >
+
+    <ul class="search-suggestions"></ul>
+</div>
+
+            <img src="{% static 'icons/cart.svg' %}">
+            <img src="{% static 'icons/menu.svg' %}" class="icon menu-icon" alt="Menu">
+
+        </div>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- ===== SIDE MENU ===== -->
+<div class="side-menu" id="sideMenu">
+
+    <button class="close-menu" id="closeMenu">×</button>
+
+    <div class="menu-inner">
+        <div class="menu-left">
+            <img src="{% static 'img/buttomlogo.png' %}">
+            <a href="#">Women</a>
+           <a href="{% url 'home' %}">Main page</a>
+        </div>
+
+        <div class="menu-right">
+            <h4>TRENDING FOR YOU</h4>
+            <a href="{% url 'category_short' slug='jackets' %}">JACKETS</a>
+            <a href="{% url 'category_short' slug='coats' %}">COAT | TRENCH COAT</a>
+            <a href="{% url 'category_short' slug='dresses' %}">DRESS</a>
+            <a href="{% url 'category_short' slug='tops' %}">TOPS</a>
+            <a href="{% url 'category_short' slug='trousers' %}">TROUSERS</a>
+            <a href="{% url 'category_short' slug='shirts' %}">SHIRTS</a>
+            <a href="{% url 'category_short' slug='hoodies' %}">HOODIE</a>
+            <a href="{% url 'category_short' slug='cardigans' %}">CARDIGANS | SWEATERS</a>
+            <a href="{% url 'category_short' slug='skirts' %}">SKIRTS</a>
+            <a href="{% url 'category_short' slug='accessories' %}">ACCESSORIES</a>
+            <a href="{% url 'category_short' slug='bags' %}">BAGS</a>
+            <a href="{% url 'category_short' slug='shoes' %}">SHOES</a>
+        </div>
+    </div>
+</div>
+
+
+
+<main class="main-content">
+    <div class="hero-text-block">
+        <a href="{% url 'category_short' slug='jackets' %}" class="shop-now-btn">SHOP NOW</a>
+    </div>
+</main>
+
+<div class="marquee">
+    <div class="marquee-track">
+        chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+        chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+    </div>
+</div>
+
+<section class="new-arrivals">
+    <div class="arrivals-topline"></div>
+
+    <div class="arrivals-container">
+        <div class="arrivals-left">
+            <h2 class="arrivals-title">/ NEW<br>ARRIVALS</h2>
+        </div>
+
+        <div class="arrivals-right">
+            <div class="images-row models-3">
+
+                <div class="item">
+                    <div class="img-wrap model">
+                        <img src="{% static 'img/model1.png' %}">
+                    </div>
+                    <div class="item-caption">
+                        <div class="item-name">Long Wool<br>Coat</div>
+                        <div class="item-price">110.000 T</div>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="img-wrap model">
+                        <img src="{% static 'img/model2.png' %}">
+                    </div>
+                    <div class="item-caption">
+                        <div class="item-name">Oversized<br>Button Jacket</div>
+                        <div class="item-price">145.000 T</div>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="img-wrap model">
+                        <img src="{% static 'img/model3.png' %}">
+                    </div>
+                    <div class="item-caption">
+                        <div class="item-name">Belted Wool<br>Coat</div>
+                        <div class="item-price">110.000 T</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="images-row accessories-row">
+    <div class="item">
+        <div class="img-wrap small">
+            <img src="{% static 'img/bag.png' %}">
+        </div>
+        <div class="item-caption centered">
+            <div class="item-name">Miu Miu<br>Brown Bag</div>
+            <div class="item-price">345.000 T</div>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="img-wrap small" style="width: 120%;">
+            <img src="{% static 'img/glasses.png' %}">
+        </div>
+        <div class="item-caption centered">
+            <div class="item-name">Glasses</div>
+            <div class="item-price">80.000 T</div>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="img-wrap small">
+            <img src="{% static 'img/bag2.png' %}">
+        </div>
+        <div class="item-caption centered">
+            <div class="item-name">TM x LV Bag</div>
+            <div class="item-price">500.000 T</div>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="img-wrap small tall">
+            <img src="{% static 'img/boots.png' %}">
+        </div>
+        <div class="item-caption centered">
+            <div class="item-name">Heel<br>Boots</div>
+            <div class="item-price">235.000 T</div>
+        </div>
+    </div>
+</div>
+
+<div class="arrivals-bottomline"></div>
+
+<section class="maryjane-section">
+    <div class="maryjane-bg"></div>
+</section>
+
+<section class="editorial-grid">
+    <div class="grid-left">
+        <img src="{% static 'img/editorial1.png' %}">
+        <div class="overlay-text">
+            <p class="eyebrow1">ETHEREAL ELEGANCE</p>
+            <h2>Where dreams<br>meet couture</h2>
+            <a href="#" class="btn-wood">Shop Now</a>
+        </div>
+    </div>
+
+    <div class="grid-right">
+        <div class="grid-top">
+            <img src="{% static 'img/editorial2.png' %}">
+            <div class="overlay-text">
+                <p class="eyebrow2">BEAUTY IN EVERYTHING</p>
+                <h2>Enchanting styles<br>for every Woman</h2>
+                <a href="#" class="btn-wood">Shop Now</a>
+            </div>
+        </div>
+
+        <div class="grid-bottom">
+            <div class="grid-item">
+                <img src="{% static 'img/editorial3.png' %}">
+                <div class="overlay-text">
+                    <h3>Chic footwear for<br>city living</h3>
+                    <a href="#" class="btn-wood">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="grid-item">
+                <img src="{% static 'img/editorial4.png' %}">
+                <div class="overlay-text">
+                    <h3>Trendsetting<br>bags for her</h3>
+                    <span class="sale">50%</span>
+                    <a href="#" class="btn-wood">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="back-top-wrapper">
+    <button class="back-top-btn" id="backToTopBtn">
+        BACK TO TOP ↑
+    </button>
+</div>
+
+
+<div class="marquee">
+    <div class="marquee-track">
+        chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+        chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+    </div>
+</div>
+
+<footer class="site-footer">
+
+    <!-- ВОТ ОН — БЕЖЕВЫЙ ПРЯМОУГОЛЬНИК -->
+    <div class="footer-panel">
+
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="{% static 'img/buttomlogo.png' %}" class="footer-logo">
+                <p>
+                    made by women for women.<br>
+                    empowering beauty, effortless style.<br>
+                    minimalism
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="#">Home</a>
+                <a href="#">New Arrivals</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p>+7 777 123 45 67</p>
+                <p>Cherie Building, 1–3rd floor</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://x.com" target="_blank">X</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+
+        <div class="footer-map">
+            <iframe
+                src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="footer-bottom">
+            ©2025 Cherie. All Rights Reserved
+        </div>
+
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    /* ===== SEARCH ===== */
+    const searchWrapper = document.querySelector('.search-wrapper');
+    const searchIcon = document.querySelector('.search-icon');
+    const searchInput = document.querySelector('.search-input');
+    const suggestionsBox = document.querySelector('.search-suggestions');
+
+    if (searchWrapper && searchIcon && searchInput && suggestionsBox) {
+
+        // открыть поиск
+        searchIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            searchWrapper.classList.toggle('active');
+            searchInput.focus();
+        });
+
+        // ввод текста → запрос в Django
+        searchInput.addEventListener('input', async () => {
+            const q = searchInput.value.trim();
+            suggestionsBox.innerHTML = '';
+
+            if (!q) {
+                suggestionsBox.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/search/?q=${q}`);
+                const data = await response.json();
+
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    suggestionsBox.appendChild(li);
+                });
+
+                suggestionsBox.style.display = data.length ? 'block' : 'none';
+            } catch (err) {
+                console.error('Search error:', err);
+            }
+        });
+
+        // клик вне → закрыть
+        document.addEventListener('click', (e) => {
+            if (!searchWrapper.contains(e.target)) {
+                searchWrapper.classList.remove('active');
+                suggestionsBox.style.display = 'none';
+            }
+        });
+    }
+
+    /* ===== MENU ===== */
+    const menuBtn = document.querySelector('.menu-icon');
+    const sideMenu = document.getElementById('sideMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const overlay = document.getElementById('menuOverlay');
+
+    if (menuBtn && sideMenu && closeMenu && overlay) {
+        menuBtn.addEventListener('click', () => {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        const close = () => {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        };
+
+        closeMenu.addEventListener('click', close);
+        overlay.addEventListener('click', close);
+    }
+
+});
+</script>
+
+
+<script src="{% static 'js/backtotop.js' %}"></script>
+</body>
+</html>

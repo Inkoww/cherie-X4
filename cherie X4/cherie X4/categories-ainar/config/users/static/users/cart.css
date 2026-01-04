@@ -1,0 +1,337 @@
+body {
+  margin: 0;
+  background: #F3ECDC;
+  font-family: 'Cormorant Infant', serif;
+  font-weight: 700;
+  color: #3a2a1d;
+  padding-top: 100px;
+}
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-image: url('images/wood_texture.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 13px 28px rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+.header-inner {
+    width: 88%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 180px;
+}
+
+.left-block,
+.right-block {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.sign-in-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F3ECDC;
+    padding: 8px 18px;
+    font-size: 32px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 500;
+    font-family: 'Cormorant', serif;
+    transition: background 0.3s;
+}
+
+.sign-in-btn:hover {
+    background: #e2d7c5;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.back-arrow {
+  cursor: pointer;
+}
+
+.right-block .icon {
+    width: 44px;
+    height: 44px;
+}
+
+.container {
+  padding: 30px 40px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title img {
+  width: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.title img:hover {
+  transform: scale(1.2);
+}
+
+.title h1 {
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 120px;
+}
+
+.product {
+  width: 400px;
+}
+
+.product-card {
+  width: 400px;
+  height: 450px;
+  background-color: #e6dccb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.product-main {
+  position: relative;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 20px;
+  right: 0px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+}
+
+.product-info {
+  margin-top: 12px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #4C352D;
+  background: transparent;
+  cursor: pointer;
+}
+
+.qty-value {
+  min-width: 20px;
+  text-align: center;
+}
+
+.confirm-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.confirm-btn {
+  background-image: url('images/wood_texture.png');
+  color: #fff;
+  border: none;
+  padding: 15px 55px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Cormorant Infant', serif;
+  font-size: 20px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.confirm-btn:active {
+  transform: translateY(-1px);
+}
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #682D0F;
+    padding: 12px 0px;
+}
+
+.marquee-track {
+    display: inline-block;
+    font-family: 'Cormorant', serif;
+    font-size: 32px;
+    color: #F3ECDC;
+    text-transform: lowercase;
+    animation: slide 18s linear infinite;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.site-footer {
+    background-color: #F3ECDC;
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
+    margin-top: -70px;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(#000 4.5px, transparent 4.5px);
+    background-size: 54px 54px;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+.footer-panel {
+    width: 74%;
+    margin: 0 auto;
+    background-color: #F3ECDC;
+    padding: 80px 80px 70px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1fr 1fr;
+    gap: 40px;
+    color: #4a3424;
+    margin-bottom: 60px;
+}
+
+.footer-logo {
+    width: 160px;
+    margin-bottom: 18px;
+    
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-brand p {
+    margin: 0;
+}
+
+
+.footer-col h4 {
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.footer-col a,
+.footer-col p {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #4a3424;
+    opacity: 0.8;
+}
+
+.footer-col a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.footer-map {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 260px;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 40px;
+}
+
+
+.footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-panel {
+        padding: 40px 20px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}

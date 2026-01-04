@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Shopping Cart</title>
+
+  {% load static %}
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'users/cart.css' %}?v={% now 'U' %}">
+
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+    <div class="left-block">
+                {% if user.is_authenticated %}
+                    <!-- Пользователь вошёл -->
+                    <a href="#" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Account
+                    </a>
+                {% else %}
+                    <!-- Пользователь не вошёл -->
+                    <a href="{% url 'login' %}" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Sign In
+                    </a>
+                {% endif %}
+             </div>
+
+    <div class="logo">
+      <img src="{% static 'users/images/logo.png' %}" alt="Chérie logo">
+    </div>
+
+    <div class="right-block">
+      <div class="search-wrapper">
+        <img src="{% static 'users/images/search.png' %}" class="icon search-icon" alt="Search">
+      </div>
+
+      <img src="{% static 'users/images/cart.png' %}" class="icon" alt="Cart">
+      <img src="{% static 'users/images/menu (2).png' %}" class="icon" alt="Menu">
+    </div>
+  </div>
+</header>
+
+<main class="container">
+<div class="title">
+  <img
+  src="{% static 'users/images/back-arrow.png' %}"
+  alt="Back"
+  class="back-arrow"
+  onclick="window.history.back()"
+>
+  <h1>Shopping Cart</h1>
+</div>
+
+<section class="products">
+{% if cart_items %}
+  {% for item in cart_items %}
+
+  <div class="product-main"
+       data-id="{{ item.product.id }}"
+       data-price="{{ item.product.price }}">
+
+     <button class="remove-btn" type="button">×</button>
+
+    <div class="product-card">
+      <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}">
+    </div>
+
+    <div class="product-info">
+      <h3>{{ item.product.title }}</h3>
+
+      <p class="price">
+        <span class="item-total">{{ item.total_price }}</span> ₸
+      </p>
+
+      <p class="size">
+        Size: <strong>{{ item.size|default:"—" }}</strong>
+      </p>
+
+      <div class="qty">
+        <button class="qty-minus" data-id="{{ item.product.id }}">−</button>
+        <span class="qty-value">{{ item.quantity }}</span>
+        <button class="qty-plus" data-id="{{ item.product.id }}">+</button>
+      </div>
+    </div>
+
+  </div>
+
+  {% endfor %}
+{% else %}
+  <h2>Your cart is empty</h2>
+{% endif %}
+
+</section>
+
+  <div class="confirm-wrapper">
+  <button class="confirm-btn" id="confirmBtn">Confirm</button>
+</div>
+
+</main>
+
+<div class="marquee" style="margin-bottom: 10vh; margin-top: -1vh;">
+  <div class="marquee-track">
+    chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+    chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-panel">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="{% static 'users/images/logo 2.png' %}" alt="Cherie logo" class="footer-logo">
+        <p>
+          made by women for women.<br>
+          empowering beauty, effortless style.<br>
+          minimalism
+        </p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <a href="#">Home</a>
+        <a href="#">New Arrivals</a>
+      </div>
+      
+      <div class="footer-col">
+        <h4>CONTACT US</h4>
+        <p>+7 777 123 45 67</p>
+        <p>Cherie Building, 1–3rd floor</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>FOLLOW</h4>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://x.com" target="_blank">X</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      </div>
+      
+      <div class="footer-col">
+        <h4>LEGAL</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    
+    <div class="footer-map">
+      <iframe
+        src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+    
+    <div class="footer-bottom">
+      ©2025 Cherie. All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'users/users.js' %}"></script>
+
+</body>
+</html>

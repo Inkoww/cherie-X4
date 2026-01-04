@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Cherie{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'shop/css/coats.css' %}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="left-block">
+                {% if user.is_authenticated %}
+                    <!-- Пользователь вошёл -->
+                    <a href="#" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Account
+                    </a>
+                {% else %}
+                    <!-- Пользователь не вошёл -->
+                    <a href="{% url 'login' %}" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Sign In
+                    </a>
+                {% endif %}
+             </div>
+
+        <div class="logo">
+            <img src="{% static 'shop/img/logo-white.png' %}" alt="Chérie logo">
+        </div>
+
+        <div class="right-block">
+            <div class="search-wrapper">
+                <img src="{% static 'shop/icons/search.svg' %}" class="icon search-icon" alt="Search">
+                <input type="text" class="search-input" placeholder="Search" autocomplete="off">
+                <ul class="search-suggestions"></ul>
+            </div>
+
+            <img src="{% static 'shop/icons/cart.svg' %}" class="icon" alt="Cart">
+            <img src="{% static 'shop/icons/menu.svg' %}" class="icon" id="openMenu">
+        </div>
+    </div>
+</header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="side-menu" id="sideMenu">
+
+        <button class="close-menu" id="closeMenu">×</button>
+
+        <div class="menu-inner">
+            <div class="menu-left">
+                <img src="{% static 'shop/img/logo-black.png' %}" alt="Cherie" class="menu-logo">
+                <a href="#">Women</a>
+                <a href="{% url 'home' %}">Main page</a>
+            </div>
+
+            <div class="menu-right">
+                <h4>TRENDING FOR YOU</h4>
+                    <a href="{% url 'category' 'jackets' %}">JACKETS</a>
+                    <a href="{% url 'category' 'coats' %}">COAT | TRENCH COAT</a>
+                    <a href="{% url 'category' 'dresses' %}">DRESS</a>
+                    <a href="{% url 'category' 'tops' %}">TOPS</a>
+                    <a href="{% url 'category' 'trousers' %}">TROUSERS</a>
+                    <a href="{% url 'category' 'shirts' %}">SHIRTS</a>
+                    <a href="{% url 'category' 'hoodies' %}">HOODIE</a>
+                    <a href="{% url 'category' 'cardigans' %}">CARDIGANS | SWEATERS</a>
+                    <a href="{% url 'category' 'skirts' %}">SKIRTS</a>
+                    <a href="{% url 'category' 'accessories' %}">ACCESSORIES</a>
+                    <a href="{% url 'category' 'bags' %}">BAGS</a>
+                    <a href="{% url 'category' 'shoes' %}">SHOES</a>
+            </div>
+        </div>
+    </div>
+
+
+{% block content %}{% endblock %}
+
+{% block filter %}{% endblock %}
+
+    <div class="marquee" style="margin-bottom: 10vh;">
+        <div class="marquee-track">
+            chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+            chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+        </div>
+    </div>
+
+<footer class="site-footer">
+
+    <div class="footer-panel">
+
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="{% static 'shop/img/logo-black.png' %}" class="footer-logo">
+                <p>
+                    made by women for women.<br>
+                    empowering beauty, effortless style.<br>
+                    minimalism
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="#">Home</a>
+                <a href="#">New Arrivals</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p>+7 777 123 45 67</p>
+                <p>Cherie Building, 1–3rd floor</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://x.com" target="_blank">X</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+
+
+    <div class="footer-map">
+        <iframe
+            src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+            loading="lazy">
+        </iframe>
+    </div>
+
+        <div class="footer-bottom">
+            ©2025 Cherie. All Rights Reserved
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="{% static 'shop/js/jackets.js' %}"></script>
+</body>
+</html>

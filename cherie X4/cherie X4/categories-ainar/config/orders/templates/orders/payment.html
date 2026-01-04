@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'orders/styles_payment.css' %}">
+  <script src="{% static 'orders/script3.js' %}" defer></script>
+
+
+
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <img src="{% static 'orders/images/Frame (1).png' %}">
+      <h1>Payment</h1>
+    </header>
+
+    <div class="payment-methods">
+    <div class="method active" data-method="card">
+        <div class="icon brown">
+            <img src="{% static 'orders/images/bi_credit-card-2-front-fill.png' %}">
+        </div>
+        Credit Card
+        </div>
+
+        <div class="method" data-method="apple">
+        <div class="icon green">
+            <img src="{% static 'orders/images/Frame.png' %}">
+        </div>
+        Apple Pay
+        </div>
+
+        <div class="method" data-method="paypal">
+        <div class="icon dark">
+            <img src="{% static 'orders/images/cib_paypal.png' %}">
+        </div>
+        PayPal
+        </div>
+
+    </div>
+
+    <div class="content">
+
+      <div class="left">
+        <h2>Credit Card Information</h2>
+
+        <div class="form card-form">
+          <label>Cardholder’s name</label>
+          <input type="text">
+
+          <label>Card number</label>
+          <input type="text">
+
+          <label>Expire date</label>
+          <input type="text">
+
+          <label>CVC number</label>
+          <input type="text">
+
+          <button class="confirm">Confirm</button>
+        </div>
+
+        <div class="form hidden alt-form">
+          <p class="alt-text">You will be redirected to complete the payment.</p>
+          <button class="confirm">Continue</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <h2>Order summary</h2>
+      
+        <div class="all_items">
+          {% for product in products %}
+            <div class="item">
+              <span>{{ product.title }}</span>
+              <span>{{ product.price }} ₸</span>
+            </div>
+          {% empty %}
+            <div class="item">
+              <span>No products found</span>
+              <span>0 ₸</span>
+            </div>
+          {% endfor %}
+        </div>
+      
+        <div class="divider"></div>
+      
+        <div class="total">
+          <span>Total</span>
+          <span>{{ total_price }} ₸</span>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cherie</title>
+    <link rel="stylesheet" href="shoes.css" />
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <div class="left-block">
+                <button class="sign-in-btn">
+                    <img src="../icons/user.svg" class="icon" alt="User">
+                    Sign In
+                </button>
+            </div>
+
+            <div class="logo">
+                <img src="../img/logo-white.png" alt="Chérie logo">
+            </div>
+
+            <div class="right-block">
+                <div class="search-wrapper">
+                    <img src="../icons/search.svg" class="icon search-icon" alt="Search">
+
+                    <input
+                        type="text"
+                        class="search-input"
+                        placeholder="Search"
+                        autocomplete="off"
+                    >
+
+                    <ul class="search-suggestions"></ul>
+                </div>
+
+                <img src="../icons/cart.svg" class="icon" alt="Cart">
+                <img src="../icons/menu.svg" class="icon" alt="Menu">
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="side-menu" id="sideMenu">
+
+        <button class="close-menu" id="closeMenu">×</button>
+
+        <div class="menu-inner">
+            <div class="menu-left">
+                <img src="../img/logo-black.png" alt="Cherie" class="menu-logo">
+                <a href="#">Women</a>
+                <a href="#">5th Anniversary</a>
+            </div>
+
+            <div class="menu-right">
+                <h4>TRENDING FOR YOU</h4>
+                <a href="../jackets page/jackets.html">JACKETS</a>
+                <a href="../coats page/coats.html">COAT | TRENCH COAT</a>
+                <a href="../dresses page/dresses.html">DRESS</a>
+                <a href="../tops page/tops.html">TOPS</a>
+                <a href="../trousers page/trousers.html">TROUSERS</a>
+                <a href="../shirts page/shirts.html">SHIRTS</a>
+                <a href="../hoodie page/hoodie.html">HOODIE</a>
+                <a href="../cardigans page/cardigans.html">CARDIGANS | SWEATERS</a>
+                <a href="../skirts page/skirts.html">SKIRTS</a>
+                <a href="../accesories page/accesories.html">ACCESSORIES</a>
+                <a href="../bags page/bags.html">BAGS</a>
+                <a href="../shoes page/shoes.html">SHOES</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="jackets-section">
+
+        <div class="jackets-header">
+            <div class="header-top">
+                <div class="line"></div>
+                <h2 class="jackets-title">SHOES</h2>
+                <div class="line"></div>
+            </div>
+
+            <button class="filter-btn">
+                FILTER
+                <img src="../icons/filter.svg" class="filter-icon">
+            </button>
+        </div>
+
+
+
+        <div class="product-grid">
+
+            <div class="product-card" data-color="gray black purple" data-size="medium" data-price="150000">
+                <img src="card-images/shoe01.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Beige Ballet Flats</p>
+                    <p class="product-price">150.000 ₸</p>
+                </div>
+
+                <div class="color-options">
+                    <span class="color-dot gray" data-color="gray"></span>
+                    <span class="color-dot black" data-color="black"></span>
+                    <span class="color-dot purple" data-color="purple"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="maroon black" data-size="medium" data-price="170000">
+                <img src="card-images/shoe02.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Black Bow Flats</p>
+                    <p class="product-price">170.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot maroon" data-color="maroon"></span>
+                    <span class="color-dot black" data-color="black"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="green black" data-size="large" data-price="150000">
+                <img src="card-images/shoe03.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Black Slingback Heels</p>
+                    <p class="product-price">150.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot black" data-color="black"></span>
+                    <span class="color-dot green" data-color="green"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="brown black" data-size="large" data-price="190000">
+                <img src="card-images/shoe04.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Black Leather Knee Boots</p>
+                    <p class="product-price">190.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot brown" data-color="brown"></span>
+                    <span class="color-dot black" data-color="black"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="black blue brown" data-size="medium" data-price="90000">
+                <img src="card-images/shoe05.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Pink Ankle Boots</p>
+                    <p class="product-price">90.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot black" data-color="black"></span>
+                    <span class="color-dot blue" data-color="blue"></span>
+                    <span class="color-dot brown" data-color="brown"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="black maroon" data-size="small" data-price="80000">
+                <img src="card-images/shoe06.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Beige Suede Slouch Boots</p>
+                    <p class="product-price">80.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot black" data-color="black"></span>
+                    <span class="color-dot maroon" data-color="maroon"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="marquee" style="margin-top: 10vh;">
+            <div class="marquee-track">
+                chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+                chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+            </div>
+        </div>
+
+        <img src="../img/shoes-img.png" class="section-banner">
+
+        <div class="marquee" style="margin-bottom: 10vh; margin-top: -1vh;">
+            <div class="marquee-track">
+                chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+                chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+            </div>
+        </div>
+
+
+        <div class="product-grid">
+
+            <div class="product-card" data-color="brown black white" data-size="small" data-price="150000">
+                <img src="card-images/shoe07.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">White Star Sneakers</p>
+                    <p class="product-price">150.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot brown" data-color="brown"></span>
+                    <span class="color-dot black" data-color="black"></span>
+                    <span class="color-dot white" data-color="white"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="brown white" data-size="small" data-price="155000">
+                <img src="card-images/shoe08.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Leopard Print Adidas Sneakers</p>
+                    <p class="product-price">155.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot brown" data-color="brown"></span>
+                    <span class="color-dot white" data-color="white"></span>
+                </div>
+            </div>
+
+            <div class="product-card" data-color="blue" data-size="small" data-price="70000">
+                <img src="card-images/shoe09.png" class="product-img">
+                <div class="product-name-price">
+                    <p class="product-name">Brown Puma Sneakers</p>
+                    <p class="product-price">70.000 ₸</p>
+                </div>
+                <div class="color-options">
+                    <span class="color-dot blue" data-color="blue"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee" style="margin-bottom: 10vh; margin-top: -1vh;">
+        <div class="marquee-track">
+            chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+            chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+        </div>
+    </div>
+
+
+    <footer class="site-footer">
+    
+        <div class="footer-panel">
+    
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="../img/logo-black.png" alt="Cherie logo" class="footer-logo">
+                <p>
+                    made by women for women.<br>
+                    empowering beauty, effortless style.<br>
+                    minimalism
+                </p>
+            </div>
+        
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="#">Home</a>
+                <a href="#">New Arrivals</a>
+            </div>
+        
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p>+7 777 123 45 67</p>
+                <p>Cherie Building, 1–3rd floor</p>
+            </div>
+        
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://x.com" target="_blank">X</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+        
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    
+        <div class="footer-map">
+            <iframe
+                src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+                loading="lazy">
+            </iframe>
+        </div>
+    
+        <div class="footer-bottom">
+            ©2025 Cherie. All Rights Reserved
+        </div>
+    
+      </div>
+    </footer>
+
+
+
+    <div class="filter-overlay"></div>
+
+    <div class="filter-panel">
+
+        <button class="filter-close">✕</button>
+
+        <h3 class="filter-title clear-filters">CLEAR FILTERS</h3>
+
+        <div class="filter-section">
+            <h4 class="h41">SORT BY</h4>
+        
+            <div class="filter-options">
+                <label class="radio-wrap">
+                    <input type="radio" name="sort" value="low-high">
+                    <span class="custom-radio"></span>
+                    Low to High
+                </label>
+            
+                <label class="radio-wrap">
+                    <input type="radio" name="sort" value="high-low">
+                    <span class="custom-radio"></span>
+                    High to Low
+                </label>
+            
+                <label class="radio-wrap">
+                    <input type="radio" name="sort" value="popular">
+                    <span class="custom-radio"></span>
+                    Popular
+                </label>
+            </div>
+        </div>
+        
+
+
+        <div class="filter-section">
+            <h4 class="h42">COLOR</h4>
+            
+            <div class="filter-options">
+                <label class="check-wrap">
+                    <input type="checkbox" value="black">
+                    <span class="custom-check"></span>
+                    <span class="color-dot black"></span>
+                    Black
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="white">
+                    <span class="custom-check"></span>
+                    <span class="color-dot white"></span>
+                    White
+                </label>
+
+                <label class="check-wrap">
+                    <input type="checkbox" value="blue">
+                    <span class="custom-check"></span>
+                    <span class="color-dot blue"></span>
+                    Blue
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="brown">
+                    <span class="custom-check"></span>
+                    <span class="color-dot brown"></span>
+                    Brown
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="red">
+                    <span class="custom-check"></span>
+                    <span class="color-dot red"></span>
+                    Red
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="pink">
+                    <span class="custom-check"></span>
+                    <span class="color-dot pink"></span>
+                    Pink
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="green">
+                    <span class="custom-check"></span>
+                    <span class="color-dot green"></span>
+                    Green
+                </label>
+
+                <label class="check-wrap">
+                    <input type="checkbox" value="purple">
+                    <span class="custom-check"></span>
+                    <span class="color-dot purple"></span>
+                    Purple
+                </label>
+
+                <label class="check-wrap">
+                    <input type="checkbox" value="gray">
+                    <span class="custom-check"></span>
+                    <span class="color-dot gray"></span>
+                    Gray
+                </label>
+
+                <label class="check-wrap">
+                    <input type="checkbox" value="maroon">
+                    <span class="custom-check"></span>
+                    <span class="color-dot maroon"></span>
+                    Maroon
+                </label>
+            </div>
+        </div>
+
+
+        <div class="filter-section">
+            <h4 class="h43">SIZE</h4>
+        
+            <div class="filter-options">
+                <label class="check-wrap">
+                    <input type="checkbox" value="small">
+                    <span class="custom-check"></span>
+                    Small
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="medium">
+                    <span class="custom-check"></span>
+                    Medium
+                </label>
+            
+                <label class="check-wrap">
+                    <input type="checkbox" value="large">
+                    <span class="custom-check"></span>
+                    Large
+                </label>
+            </div>
+        </div>
+
+
+        <button class="filter-confirm">CONFIRM</button>
+
+    </div>
+
+
+
+<script src="../jackets page/jackets.js"></script>
+</body>
+</html>

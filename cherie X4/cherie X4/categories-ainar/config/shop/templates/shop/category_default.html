@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ category.name }} | Cherie</title>
+
+    <link rel="stylesheet" href="{% static 'shop/css/coats.css' %}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="left-block">
+            <button class="sign-in-btn">
+                <img src="{% static 'shop/icons/user.svg' %}" class="icon" alt="User">
+                Sign In
+            </button>
+        </div>
+
+        <div class="logo">
+            <img src="{% static 'shop/img/logo-white.png' %}" alt="Chérie logo">
+        </div>
+
+        <div class="right-block">
+            <div class="search-wrapper">
+                <img src="{% static 'shop/icons/search.svg' %}" class="icon search-icon" alt="Search">
+
+                <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Search"
+                    autocomplete="off"
+                >
+
+                <ul class="search-suggestions"></ul>
+            </div>
+
+            <img src="{% static 'shop/icons/cart.svg' %}" class="icon" alt="Cart">
+            <img src="{% static 'shop/icons/menu.svg' %}" class="icon" alt="Menu">
+        </div>
+    </div>
+</header>
+
+<section class="jackets-section">
+
+    <div class="jackets-header">
+        <div class="header-top">
+            <div class="line"></div>
+            <h2 class="jackets-title">{{ category.name|upper }}</h2>
+            <div class="line"></div>
+        </div>
+
+        <button class="filter-btn">
+            FILTER
+            <img src="{% static 'shop/icons/filter.svg' %}" class="filter-icon">
+        </button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="product-grid">
+
+        {% for product in products %}
+            <div class="product-card">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="product-img">
+                {% endif %}
+
+                <div class="product-name-price">
+                    <p class="product-name">{{ product.title }}</p>
+                    <p class="product-price">{{ product.price }} ₸</p>
+                </div>
+
+            </div>
+        {% empty %}
+            <p style="margin: 40px auto; text-align:center;">
+                No products in this category yet.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer class="site-footer">
+    <div class="footer-panel">
+
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="{% static 'shop/img/logo-white.png' %}" class="footer-logo">
+                <p>
+                    made by women for women.<br>
+                    empowering beauty, effortless style.<br>
+                    minimalism
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="#">Home</a>
+                <a href="#">New Arrivals</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p>+7 777 123 45 67</p>
+                <p>Cherie Building, 1–3rd floor</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://x.com" target="_blank">X</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            ©2025 Cherie. All Rights Reserved
+        </div>
+
+    </div>
+</footer>
+
+<script src="{% static 'shop/js/jackets.js' %}"></script>
+</body>
+</html>

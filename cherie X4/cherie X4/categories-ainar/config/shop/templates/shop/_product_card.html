@@ -1,0 +1,23 @@
+<div class="product-card"
+     onclick="window.location.href='{% url 'product_detail' product.id %}'"
+     style="cursor: pointer;"
+     data-color="{% for color in product.colors.all %}{{ color.name|lower }} {% endfor %}"
+     data-size="{{ product.size.name|lower }}"
+     data-price="{{ product.price }}">
+
+    <img src="{{ product.image.url }}" class="product-img">
+
+    <div class="product-name-price">
+        <p class="product-name">{{ product.title }}</p>
+        <p class="product-price">{{ product.price }} ₸</p>
+    </div>
+
+    <div class="color-options">
+        {% for color in product.colors.all %}
+            <span class="color-dot {{ color.name|lower }}"
+                  style="background: {{ color.code }};">
+            </span>
+        {% endfor %}
+    </div>
+</div>
+

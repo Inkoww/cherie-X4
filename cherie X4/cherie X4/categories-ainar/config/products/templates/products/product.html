@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Product Page</title>
+
+  {% load static %}
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'products/product-card.css' %}?v={% now 'U' %}">
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+     <div class="left-block">
+                {% if user.is_authenticated %}
+                    <!-- Пользователь вошёл -->
+                    <a href="#" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Account
+                    </a>
+                {% else %}
+                    <!-- Пользователь не вошёл -->
+                    <a href="{% url 'login' %}" class="sign-in-btn">
+                        <img src="{% static 'icons/user.svg' %}">
+                        Sign In
+                    </a>
+                {% endif %}
+             </div>
+
+    <div class="logo">
+      <img src="{% static 'products/images/logo.png' %}" alt="Chérie logo">
+    </div>
+
+    <div class="right-block">
+      <div class="search-wrapper">
+        <img src="{% static 'products/images/search.png' %}" class="icon search-icon" alt="Search">
+      </div>
+
+      <a href="{% url 'cart' %}">
+        <img src="{% static 'users/images/cart.png' %}" class="icon" alt="Cart">
+      </a>
+      <img src="{% static 'products/images/menu (2).png' %}" class="icon" alt="Menu">
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="titles">
+    <img
+    src="{% static 'users/images/back-arrow.png' %}"
+    alt="Back"
+    onclick="window.history.back()"
+>
+  </div>
+
+  
+  <div class="product">
+    <div class="product-image">
+      <div class="product-card">
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1 class="title">{{ product.title }}</h1>
+      <p class="price">{{ product.price }} ₸</p>
+
+      <div class="option">
+  <span class="label">Color:</span>
+  <div class="colors">
+    {% for color in product.colors.all %}
+      <span class="color" style="background: {{ color.code }}"></span>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="option">
+        <span class="label">Size:</span>
+        <div class="sizes">
+          <span>S</span>
+          <span>M</span>
+          <span>L</span>
+        </div>
+      </div>
+      
+<button
+  class="btn primary"
+  data-product-id="{{ product.id }}"
+  data-add-url="{% url 'add_to_cart' %}"
+>
+  ADD TO CART
+</button>
+
+
+  <button class="btn secondary" id="showInModel">SHOW IN MODEL</button>
+
+    <div class="accordion">
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>Details</span>
+      <img src="{% static 'products/images/down-arrow.png' %}" alt="" />
+    </div>
+    <div class="accordion-content">
+      <p>{{ product.details }}</p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <span>Description</span>
+      <img src="{% static 'products/images/down-arrow.png' %}" alt="" />
+    </div>
+    <div class="accordion-content">
+      <p>{{ product.description }}</p>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <section class="recommendations">
+  <h2>YOU MIGHT LIKE</h2>
+
+  <div class="products">
+
+{% for item in recommendations %}
+  <a href="{% url 'product_detail' item.id %}" class="recommendations-product">
+    <div class="product-card">
+      <img src="{{ item.image.url }}">
+    </div>
+    <div class="product-text">
+      <span>{{ item.title|safe }}</span>
+      <span>{{ item.price }} ₸</span>
+    </div>
+  </a>
+{% endfor %}
+  </div>
+</section>
+
+  <div class="marquee" style="margin-bottom: 10vh; margin-top: -1vh;">
+    <div class="marquee-track">
+      chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+      chérie chérie chérie chérie chérie chérie chérie chérie chérie chérie
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-panel">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="{% static 'products/images/logo 2.png' %}" class="footer-logo">
+        <p>
+          made by women for women.<br>
+          empowering beauty, effortless style.<br>
+          minimalism
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <a href="#">Home</a>
+        <a href="#">New Arrivals</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT US</h4>
+        <p>+7 777 123 45 67</p>
+        <p>Cherie Building, 1–3rd floor</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>FOLLOW</h4>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://x.com" target="_blank">X</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>LEGAL</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+
+    <div class="footer-map">
+      <iframe
+        src="https://www.google.com/maps?q=New%20York&hl=en&z=12&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="footer-bottom">
+      ©2025 Cherie. All Rights Reserved
+    </div>
+
+  </div>
+</footer>
+
+<div class="model-modal" id="modelModal">
+  <div class="model-card">
+
+    <div class="model-sidebar">
+      <button class="back-arrow" id="closeModel">
+        <img src="{% static 'products/images/back-arrow.png' %}" alt="Back">
+      </button>
+    </div>
+
+    <div class="model-content">
+      <img src="{% static 'products/images/model.png' %}" alt="Model">
+
+      <div class="model-info">
+        <p>Height: 170 cm</p>
+        <p>Weight: 60 kg</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="{% static 'products/script1.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}{{ category.name }} | Cherie{% endblock %}
+
+{% block content %}
+<section class="jackets-section">
+
+    <div class="jackets-header">
+        <div class="header-top">
+            <div class="line"></div>
+            <h2 class="jackets-title">{{ category.name|upper }}</h2>
+            <div class="line"></div>
+        </div>
+
+        <button class="filter-btn">
+            FILTER
+            <img src="{% static 'shop/icons/filter.svg' %}" class="filter-icon">
+        </button>
+    </div>
+
+    <div class="product-grid filtered-grid" style="display: none;"></div>
+
+    <div class="product-grid">
+        {% for product in products_top %}
+            {% include "shop/_product_card.html" %}
+        {% endfor %}
+    </div>
+
+    <img src="{% static 'shop/img/accesories-img.png' %}"
+         class="section-banner filter-banner"
+         style="margin-top: -14%; margin-bottom: -20%;">
+
+    <div class="product-grid">
+        {% for product in products_bottom %}
+            {% include "shop/_product_card.html" %}
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}
+
+
+{% block filter %}
+<div class="filter-overlay"></div>
+
+<div class="filter-panel">
+    <button class="filter-close">✕</button>
+    <h3 class="filter-title clear-filters">CLEAR FILTERS</h3>
+
+    <div class="filter-section">
+        <h4 class="h41">SORT BY</h4>
+        <div class="filter-options">
+            <label class="radio-wrap">
+                <input type="radio" name="sort" value="low-high">
+                <span class="custom-radio"></span>
+                Low to High
+            </label>
+
+            <label class="radio-wrap">
+                <input type="radio" name="sort" value="high-low">
+                <span class="custom-radio"></span>
+                High to Low
+            </label>
+        </div>
+    </div>
+
+    <div class="filter-section">
+        <h4 class="h42">COLOR</h4>
+        <div class="filter-options">
+            {% for color in colors %}
+            <label class="check-wrap">
+                <input type="checkbox" value="{{ color.name|lower }}">
+                <span class="custom-check"></span>
+                <span class="color-dot {{ color.name|lower }}"></span>
+                {{ color.name }}
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <button class="filter-confirm">CONFIRM</button>
+</div>
+{% endblock %}
